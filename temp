@@ -1,0 +1,240 @@
+# 📘 Use-Case Modeling – Notes
+
+## 🧠 Review Concepts
+
+- **Software Requirements**  
+- **Requirements Engineering Process**
+
+---
+
+## 🧩 System Modeling
+
+- **Definition**: Developing abstract models showing different views of a system.  
+- **Purpose**:  
+  - Derive requirements during requirements engineering.  
+  - Describe systems for implementation during design.  
+  - Document system after implementation.
+
+- **Modeling Views**:  
+  - Typically uses **UML (Unified Modeling Language)**.  
+  - Focus on **graphical notations**.
+
+---
+
+## 🔍 Analysis Models
+
+- Determine **system boundaries** early on.  
+- Collaborate with stakeholders to:  
+  - Decide what functionality belongs to the system.  
+  - Decide which processes remain manual or belong to other systems.
+
+---
+
+## 🔄 Modeling System Interactions
+
+- All systems involve interaction:  
+  - User input/output  
+  - System-to-system interaction
+
+- **Modeling these interactions helps identify user requirements**.
+
+- 💡 **Use Case Modeling** is widely used for:  
+  - Interactions between system and external actors (users or systems).
+
+---
+
+## 🎭 Use Case Modeling
+
+### What is a Use Case?
+
+- A set of **scenarios** describing interaction between a user and a system.  
+- Represents a **sequence of transactions** initiated by the actor.  
+- Uses internal objects to fulfill transactions.
+
+### Characteristics
+
+- Describes **system behavior** in logical order.  
+- Actor = Any initiator of action in the system.
+
+---
+
+## 🎯 Scope of Use Cases
+
+| Role | Responsibility |  
+|------------|------------------------------------------|  
+| Analyst | Capture use cases |  
+| Architect | Design based on use cases |  
+| Programmer | Implement use cases |  
+| Tester | Verify use case satisfaction |  
+| User | Understand and interact with the system |
+
+🧷 Use cases are the **"glue"** between design, implementation, and verification.
+
+---
+
+## ⚙️ Basic Concepts
+
+- Not inherently object-oriented.  
+- **External user view** of the system.  
+- Represents **dialog between user and system**.
+
+---
+
+## 📉 Use Case Diagram
+
+- UML artifact that:  
+  - Shows **system boundary**  
+  - Main **functionalities**  
+  - External **actors**  
+- Represents the overall system **specification**.
+
+---
+
+## ✈️ Example: Ticket Reservation System
+
+Steps:  
+1. Passenger inquires at ticket counter.  
+2. Fills form.  
+3. Tenders payment.  
+4. Collects ticket.  
+5. Accepts or exits.
+
+---
+
+## 📌 Notations Used
+
+### 🧑 Actor
+
+- Role played by external objects interacting with the system.  
+- One object can be represented as multiple actors.
+
+**Examples (Airline System)**:  
+- Airline Admin  
+- Travel Agent  
+- Reservation Agent  
+- Check-in Agent  
+- Gate Agent
+
+---
+
+### 🧾 Use Case
+
+- Captures an **actor-visible** function.  
+- Achieves a **business-level goal**.  
+- Can be:  
+  - Read  
+  - Write  
+  - Read-Modify-Write
+
+---
+
+## 🔗 Associations in Use Case Diagrams
+
+### 🔁 `&lt;<include&gt;>`
+
+- **Used** when functionality is reused across multiple use cases.  
+- **Diagram**: Dotted arrow from including → included use case.  
+- **Example**:  
+  - `Make Reservation` → `&lt;<include&gt;>` → `Examine Available Flights`
+
+🔑 **Base use case is incomplete without the included use case**.
+
+---
+
+### ➕ `&lt;<extend&gt;>`
+
+- **Used** when adding optional or conditional behavior.  
+- Diagram looks like `include` (dotted arrow) but with `&lt;<extend&gt;>`.
+
+- **Example**:  
+  - `Assign Seat` → `&lt;<extend&gt;>` → `Check In Passenger`
+
+🔑 **Base use case is complete on its own**. Child just adds optional behavior.
+
+---
+
+### 🔼 Generalization
+
+- Parent-child relationship between use cases.  
+- **Child** = Specialized version of the parent.
+
+🧠 **Arrow with triangle head** from child → parent.
+
+---
+
+## 🔍 Extend vs Generalization
+
+| Relationship | Behavior |  
+|----------------|----------------------------------------------------------------------|  
+| `&lt;<extend&gt;>` | Adds optional behavior. Cannot replace parent use case. |  
+| Generalization | Specialized use case can **replace** parent without breaking flow. |
+
+---
+
+## 📃 Use Case Document
+
+- **Narrative** of actor interactions.  
+- Describes:  
+  - Sequence of system events  
+  - System responses
+
+---
+
+## 🧱 Terms & Concepts
+
+- **Actor**: E.g. Cashier, organization, system  
+- **Scenario**: Specific action flow (e.g. cash payment success)  
+- **Use Case**: Collection of related scenarios supporting a goal
+
+---
+
+## 🔁 Scenarios
+
+- **Main Success Scenario**: Normal flow  
+- **Alternate Scenarios**: Deviations (e.g. invalid input, insufficient cash)
+
+---
+
+## ✅ Things to Remember
+
+1. Choose **system boundary**  
+2. Identify **primary actors**  
+3. Identify **user goals**  
+4. Define **use cases** for each goal  
+5. Document them in **Vision artifact**
+
+---
+
+## ✍️ Example: Fully Dressed Use Case
+
+### UC1: Process Sale
+
+- **Primary Actor**: Cashier  
+- **Stakeholders**:  
+  - Cashier: Wants accuracy & speed  
+  - Salesperson: Wants commission updates  
+- **Preconditions**: Cashier is authenticated  
+- **Postconditions**: Sale saved, tax calculated  
+- **Main Flow**:  
+  1. Customer arrives  
+  2. Cashier enters item(s)  
+  3. System calculates price  
+  4. Customer pays  
+- **Extensions**:  
+  - Invalid ID: show error  
+  - Insufficient cash: cancel sale  
+- **Special Requirements**: Touchscreen UI  
+- **Variations**: Use barcode scanner  
+- **Open Issues**: Tax law variations?
+
+---
+
+## 🧾 Summary
+
+- **Analysis Phase**:  
+  - Focus on **Object-Oriented Design**  
+- **Functional Modeling**:  
+  - Use Case **Diagram**  
+  - Use Case **Descriptions**
+
+---
